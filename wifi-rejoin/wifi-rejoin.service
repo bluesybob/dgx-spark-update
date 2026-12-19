@@ -1,0 +1,9 @@
+[Unit]
+Description=wifi-rejoin: bring the Wi-Fi back onto its network when NetworkManager does not
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/wifi-rejoin.sh
+# One run can be connection up (60 s) + wpa_supplicant restart (20 s) + connection up (60 s).
+TimeoutStartSec=180
